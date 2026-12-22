@@ -2,6 +2,16 @@
 
 A Next.js and TypeScript application for reviewing resumes alongside public GitHub activity. The server extracts resume text, looks for a GitHub profile and uses Gemini to generate an assessment for human review.
 
+![Next.js](https://img.shields.io/badge/Next.js-143453?style=flat-square) ![TypeScript](https://img.shields.io/badge/TypeScript-006D77?style=flat-square) ![Firebase](https://img.shields.io/badge/Firebase-3155A6?style=flat-square) ![Gemini](https://img.shields.io/badge/Gemini-534783?style=flat-square)
+
+## Interface preview
+
+A tour of the landing page and feature guide. The recording does not submit a résumé or run an assessment.
+
+[View the short walkthrough (MP4)](demo.mp4) · [Open the second view](detail.png)
+
+![TalentSleuth AI screenshot](preview.png)
+
 ## Local setup
 
 1. Install Node.js 22 and run `npm ci --legacy-peer-deps`.
