@@ -1,0 +1,29 @@
+name: Import verified source
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  unpack:
+    if: github.actor == 'shark370'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify archive and source tree before publishing
+        run: |
+          set -eu
+          echo '33c8e358446cff1f4dd692427f0ba972babb1f45c7bde54b7e2b539181db3557  talent-sleuth-ai.zip' | sha256sum -c -
+          unzip -oq talent-sleuth-ai.zip
+          git rm talent-sleuth-ai.zip
+          git add -f -- .
+          export GIT_INDEX_FILE="$RUNNER_TEMP/source.idx"
+          git add -f -- . ':!.github'
+          test "$(git write-tree)" = '58e3aa68ced51b651412f44a4cd9b0a51e2f44f5'
+          unset GIT_INDEX_FILE
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish verified project source and configuration files'
+          git push origin HEAD:main
